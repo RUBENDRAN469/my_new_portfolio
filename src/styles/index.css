@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FFF0DC;
+  --color-cream-dark: #F4E1C7;
+  --color-burgundy: #790B13;
+  --color-burgundy-dark: #5C080E;
+  --color-ink: #2B1416;
+  --color-muted: #6E5552;
+  --color-polaroid: #FFFCF7;
+
+  --font-display: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  --bg-cream: #FFF0DC;
+  --accent-burgundy: #790B13;
+  --accent-burgundy-dark: #5C080E;
+  --text-main: #2B1416;
+  --text-secondary: #6E5552;
+  --frame-white: #FBF4E8;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-cream);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-cream);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  ::selection {
+    background-color: var(--accent-burgundy);
+    color: var(--bg-cream);
+  }
+}
+
+/* Subtle editorial dotted paper texture */
+.bg-dotted {
+  background-color: var(--bg-cream);
+  background-image: radial-gradient(rgba(121, 11, 19, 0.11) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Giant hero display wordmark */
+.hero-wordmark {
+  font-family: var(--font-display);
+  color: var(--accent-burgundy);
+  line-height: 0.82;
+  letter-spacing: -0.01em;
+  user-select: none;
+  font-size: clamp(4.4rem, 21vw, 22rem);
+}
+
+/* Polaroid cream frame and natural layered shadow */
+.polaroid-card {
+  background: linear-gradient(165deg, #FFFDF9 0%, #FBF3E5 55%, #F6EAD6 100%);
+  border: 1px solid rgba(43, 20, 22, 0.08);
+  box-shadow:
+    0 1px 2px rgba(43, 20, 22, 0.08),
+    0 6px 14px -4px rgba(43, 20, 22, 0.14),
+    0 20px 40px -14px rgba(43, 20, 22, 0.22),
+    0 36px 68px -28px rgba(121, 11, 19, 0.16);
+  transform: rotate(-2.5deg);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.polaroid-card:hover {
+  transform: rotate(-0.8deg) translateY(-6px);
+  box-shadow:
+    0 2px 4px rgba(43, 20, 22, 0.08),
+    0 10px 20px -6px rgba(43, 20, 22, 0.16),
+    0 28px 52px -16px rgba(43, 20, 22, 0.26),
+    0 44px 80px -30px rgba(121, 11, 19, 0.22);
+}
+
+/* Realistic translucent beige masking tape at the top of the Polaroid */
+.polaroid-tape {
+  background-color: rgba(226, 204, 168, 0.86);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 249, 236, 0.18) 0px,
+      rgba(255, 249, 236, 0.18) 2px,
+      transparent 2px,
+      transparent 5px
+    ),
+    linear-gradient(
+      180deg,
+      rgba(243, 226, 197, 0.9) 0%,
+      rgba(219, 194, 155, 0.8) 52%,
+      rgba(232, 211, 177, 0.86) 100%
+    );
+  border-top: 1px solid rgba(255, 250, 240, 0.65);
+  border-bottom: 1px solid rgba(138, 108, 72, 0.22);
+  box-shadow:
+    0 1px 1px rgba(255, 250, 240, 0.45) inset,
+    0 3px 8px -2px rgba(43, 20, 22, 0.18),
+    0 1px 3px rgba(43, 20, 22, 0.12);
+  backdrop-filter: blur(1.5px);
+  transform: rotate(-3.2deg);
+  clip-path: polygon(
+    0% 6%,
+    3% 0%,
+    97% 1%,
+    100% 7%,
+    98.5% 24%,
+    100% 42%,
+    98.8% 60%,
+    100% 78%,
+    98.2% 94%,
+    96% 100%,
+    4% 99%,
+    1.2% 92%,
+    0% 75%,
+    1.5% 56%,
+    0% 38%,
+    1.4% 20%
+  );
+}
+
+/* Subtle diagonal texture inside the portrait placeholder */
+.portrait-placeholder-surface {
+  background:
+    radial-gradient(circle at 50% 34%, rgba(255, 240, 220, 0.85) 0%, rgba(239, 220, 196, 0.92) 60%, rgba(226, 202, 174, 0.98) 100%);
+}
+
+/* Editorial nav underline hover */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--accent-burgundy);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after,
+.nav-link-active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Portrait sketch treatment underneath the color reveal layer */
+.portrait-sketch-layer {
+  filter: grayscale(1) contrast(1.55) brightness(1.08) sepia(0.16);
+}
+
+/* GPU-friendly brush actor */
+.paint-brush-actor {
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Accessibility: show all content immediately under reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  [data-paint-reveal],
+  .portrait-color-layer,
+  .projects-bg-wash {
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+
+  .letter-clean-fill {
+    opacity: 1 !important;
+  }
+
+  [data-text-brush] {
+    opacity: 0 !important;
+  }
+}

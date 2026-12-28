@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="RP">
+  <circle cx="32" cy="32" r="32" fill="#790B13" />
+  <text
+    x="32"
+    y="41"
+    text-anchor="middle"
+    fill="#FFF0DC"
+    font-family="Impact, 'Arial Narrow', sans-serif"
+    font-size="28"
+    letter-spacing="2"
+  >
+    RP
+  </text>
+</svg>
