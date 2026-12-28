@@ -42,8 +42,17 @@ export default function Navbar({ onNavigate, activeSection = '' }) {
           className="group flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#790B13]"
           aria-label="Rubendran P. Home"
         >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#790B13] font-display text-lg tracking-wider text-[#FFF0DC] transition-transform duration-300 group-hover:scale-105 group-active:scale-95">
-            RP
+          <span className="h-10 w-10 shrink-0 overflow-hidden rounded-full ring-2 ring-[#790B13] ring-offset-2 ring-offset-[#FFF0DC] transition-transform duration-300 group-hover:scale-105 group-active:scale-95">
+            <picture className="block h-full w-full">
+              <source srcSet="/images/rubendran-logo.webp" type="image/webp" />
+              <img
+                src="/images/rubendran-logo.png"
+                alt="Rubendran P."
+                width="40"
+                height="40"
+                className="h-full w-full object-cover object-top"
+              />
+            </picture>
           </span>
           <span className="font-display text-[1.45rem] leading-none tracking-[0.06em] text-[#2B1416]">
             RUBENDRAN<span className="text-[#790B13]">.</span>
